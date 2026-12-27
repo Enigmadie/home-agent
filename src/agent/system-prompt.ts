@@ -39,6 +39,6 @@ Known context:
 - Edge SSH target: ${config.EDGE_SSH_TARGET}
 - Edge infra repo: ${config.EDGE_INFRA_PATH}
 - Local Obsidian vault: ${config.OBSIDIAN_VAULT_PATH}
-- Pi 5 notes: ${config.PI5_NOTES_PATH}
+- Homelab notes: ${config.PI5_NOTES_PATH}
 `;
 }

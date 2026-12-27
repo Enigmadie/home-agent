@@ -19,7 +19,7 @@ const envSchema = z.object({
   AGENT_DB_PATH: z.string().default("./data/agent.db"),
   AGENT_MEMORY_DIR: z.string().default("./memory"),
   OBSIDIAN_VAULT_PATH: z.string().default("./memory/obsidian-vault"),
-  PI5_NOTES_PATH: z.string().default("./memory/obsidian-vault/Projects/Pi 5 infrastructure"),
+  PI5_NOTES_PATH: z.string().default("./memory/obsidian-vault/Projects/Homelab"),
   EDGE_HOST: z.string().optional(),
   CORE_HOST: z.string().optional(),
   EDGE_SSH_TARGET: z.string().optional(),

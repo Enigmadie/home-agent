@@ -1,7 +1,7 @@
 .PHONY: install dev build start typecheck check db-generate db-migrate sync-notes clean
 
-OBSIDIAN_PI5_SOURCE ?= $(HOME)/_dev/wiki/Projects/Pi 5 infrastructure
-PI_NOTES_PROJECTS_DIR ?= /home/godo/notes/obsidian-vault/Projects
+HOMELAB_NOTES_SOURCE ?= $(HOME)/_dev/wiki/Projects/Homelab
+PI_NOTES_PROJECTS_DIR ?= /home/godo/notes/homelab-vault/Projects
 
 install:
 	npm install
@@ -28,14 +28,11 @@ db-migrate:
 
 sync-notes:
 	@test -n "$(PI_NOTES_REMOTE)" || (printf 'Set PI_NOTES_REMOTE, for example: make sync-notes PI_NOTES_REMOTE=user@host\n' >&2; exit 1)
-	@test -d "$(OBSIDIAN_PI5_SOURCE)" || (printf 'Missing Obsidian source: %s\n' "$(OBSIDIAN_PI5_SOURCE)" >&2; exit 1)
-	ssh "$(PI_NOTES_REMOTE)" "mkdir -p '$(PI_NOTES_PROJECTS_DIR)'"
-	rsync -az --delete \
-		--exclude '.DS_Store' \
-		--exclude '.obsidian/' \
-		--exclude '.trash/' \
-		"$(OBSIDIAN_PI5_SOURCE)" \
-		"$(PI_NOTES_REMOTE):$(PI_NOTES_PROJECTS_DIR)/"
+	@test -s "$(HOMELAB_NOTES_SOURCE)/Overview.md" && test ! -L "$(HOMELAB_NOTES_SOURCE)/Overview.md"
+	ssh "$(PI_NOTES_REMOTE)" "umask 077; mkdir -p '$(PI_NOTES_PROJECTS_DIR)/Homelab'"
+	rsync -tz --checksum --itemize-changes \
+		"$(HOMELAB_NOTES_SOURCE)/Overview.md" \
+		"$(PI_NOTES_REMOTE):$(PI_NOTES_PROJECTS_DIR)/Homelab/"
 
 clean:
 	rm -rf dist

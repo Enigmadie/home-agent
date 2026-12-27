@@ -112,6 +112,13 @@ Possible sync options:
 
 Do not set `OBSIDIAN_VAULT_PATH` to a Mac-local path unless the agent runs on that Mac.
 
+On the homelab Mac, `make sync-notes PI_NOTES_REMOTE=godo@thinkcentre` copies
+only `Projects/Homelab/Overview.md` to the private `~/notes/homelab-vault` on
+ThinkCentre. Review the overview before syncing. Archives, credentials and other
+notes stay out of the agent's search path. This manual sync never deletes files.
+Set `OBSIDIAN_VAULT_PATH` to that vault and `PI5_NOTES_PATH` to its
+`Projects/Homelab` directory. The old Pi vault is separate.
+
 ## Pi Deployment
 
 Copy the repo to the Pi, install dependencies, create `.env`, build, then install a systemd unit based on `systemd/pi-agent.service`.
